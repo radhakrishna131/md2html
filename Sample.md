@@ -1,58 +1,43 @@
-# Must Material Style Guide
+# Markdown to HTML Converter Demo
 
-Welcome to **Must Material** — a lightweight sample document used to
-demonstrate a *pure standard-library* Markdown-to-HTML converter. This
-file exercises every feature the converter supports.
+Welcome to the Markdown to HTML Converter demo! This sample document showcases every Markdown feature currently supported by the converter. It was created for ZeroDepsHack 2026 and is converted into HTML using only Python's standard library.
 
 ## Text Formatting
 
-You can write **bold text**, *italic text*, and `inline code` in the
-same sentence, and freely mix **bold** with *italic*.
+This converter supports **bold text**, *italic text*, and `inline code`. You can also combine ***bold and italic*** formatting naturally within the same paragraph.
 
 ## Unordered List
 
-- Plain-text list item
-- An item with **bold** text
-- An item with a [link](https://www.python.org)
+- Lightweight and dependency-free
+- Built using Python Standard Library
+- Converts Markdown into semantic HTML
+- Easy to extend with additional Markdown features
 
 ## Ordered List
 
-1. Read the Markdown source
-2. Run it through `markdown_to_html.py`
-3. Open the generated HTML in a browser
+1. Create a Markdown file
+2. Run the converter
+3. Generate an HTML document
+4. Open the HTML file in your browser
 
 ## Links and Images
 
-Check out the [Python documentation](https://docs.python.org/3/) for
-more on the standard library used to build this project.
+Learn more about Python's built-in modules in the [Python Standard Library Documentation](https://docs.python.org/3/library/).
 
-![Sample diagram](assets/diagram.png)
+![Python Logo](https://www.python.org/static/img/python-logo.png)
 
 ## Blockquote
 
-> Simplicity is a great virtue but it requires hard work to achieve it.
->
-> Everything should be made as simple as possible, but not simpler.
+> "Simple is better than complex."
+> — The Zen of Python
 
 ## Code Block
 
 ```python
-def greet(name: str) -> str:
-    """Return a friendly greeting for name."""
-    return f"Hello, {name}!"
+def convert_markdown(input_file: str, output_file: str):
+    """Convert a Markdown file into HTML."""
+    parser = MarkdownParser()
+    html = parser.convert(input_file)
 
-
-print(greet("World"))
-```
-
----
-
-### A Medium Heading
-
-#### A Smaller Heading
-
-##### Even Smaller
-
-###### Smallest Heading
-
-That's every supported feature in one file — enjoy!
+    with open(output_file, "w", encoding="utf-8") as file:
+        file.write(html)
